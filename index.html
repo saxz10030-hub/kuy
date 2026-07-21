@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buffalo Text Animation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f7f3e8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 450px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    h1 {
+      color: #795548;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .animation-area {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background-color: #fafafa;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 2px dashed #bcaaa4;
+    }
+
+    /* ตัวการ์ตูนน้องควาย */
+    .character {
+      position: absolute;
+      left: 15px;
+      bottom: 20px;
+      width: 110px;
+      height: 110px;
+      z-index: 2;
+    }
+
+    .character svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* กล่องข้อความเรียงต่อกัน */
+    .text-line-container {
+      position: absolute;
+      left: 130px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 280px;
+      text-align: left;
+    }
+
+    .word-item {
+      color: #d84315;
+      font-weight: bold;
+      font-size: 22px;
+      opacity: 0;
+      transform: scale(0.3) translateY(20px);
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .word-item.show {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* ปุ่มกดเล่น Animation */
+    .btn-play {
+      margin-top: 20px;
+      padding: 12px 28px;
+      background-color: #8d6e63;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(141, 110, 99, 0.4);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-play:hover {
+      background-color: #795548;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Buffalo Text</h1>
+    
+    <div class="animation-area" id="container">
+      <div class="character">
+        <svg viewBox="0 0 100 100">
+          <ellipse cx="50" cy="60" rx="35" ry="30" fill="#a1887f" stroke="#795548" stroke-width="2"/>
+          <path d="M 20 40 Q 5 25 15 15 Q 25 10 30 20" fill="none" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 80 40 Q 95 25 85 15 Q 75 10 70 20" fill="none" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="25" cy="45" rx="8" ry="12" fill="#a1887f" stroke="#795548" stroke-width="2" transform="rotate(-30 25 45)"/>
+          <ellipse cx="75" cy="45" rx="8" ry="12" fill="#a1887f" stroke="#795548" stroke-width="2" transform="rotate(30 75 45)"/>
+          <circle cx="40" cy="55" r="4" fill="#333"/>
+          <circle cx="60" cy="55" r="4" fill="#333"/>
+          <ellipse cx="50" cy="72" rx="15" ry="10" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>
+          <circle cx="43" cy="72" r="3" fill="#333"/>
+          <circle cx="57" cy="72" r="3" fill="#333"/>
+          <circle cx="32" cy="62" r="4" fill="#ff8a80" opacity="0.4"/>
+          <circle cx="68" cy="62" r="4" fill="#ff8a80" opacity="0.4"/>
+          <path d="M 50 82 Q 48 85 50 87 Q 52 85 50 82 z" fill="#d84315" stroke="none"/>
+        </svg>
+      </div>
+
+      <div class="text-line-container" id="textLine"></div>
+    </div>
+
+    <button class="btn-play" onclick="startTextAnimation()">ฟังควายพูด 🐂</button>
+  </div>
+
+  <script>
+    function startTextAnimation() {
+      const textLineContainer = document.getElementById('textLine');
+      textLineContainer.innerHTML = '';
+
+      const words = ["พวก", "หัว", "ควย"];
+
+      words.forEach((word, index) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.classList.add('word-item');
+        wordSpan.innerText = word;
+        textLineContainer.appendChild(wordSpan);
+
+        setTimeout(() => {
+          wordSpan.classList.add('show');
+        }, index * 250);
+      });
+    }
+  </script>
+
+</body>
+</html>
